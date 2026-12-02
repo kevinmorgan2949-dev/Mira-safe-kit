@@ -238,13 +238,13 @@ dialog::backdrop{background:rgba(2,4,9,.92);backdrop-filter:blur(8px)}
     <div class="stage load" style="animation-delay:.25s" aria-hidden="true">
       <div class="glow"></div>
       <div class="card-v card-main">
-        <video class="loop" muted loop playsinline preload="metadata">
-          <source src="video_1.mp4" type="video/mp4">
+        <video class="loop" autoplay muted loop playsinline preload="auto">
+          <source src="video_1.mp4#t=0.1" type="video/mp4">
         </video>
       </div>
       <div class="card-v card-side">
-        <video class="loop" muted loop playsinline preload="metadata">
-          <source src="video_2.mp4" type="video/mp4">
+        <video class="loop" autoplay muted loop playsinline preload="auto">
+          <source src="video_2.mp4#t=0.1" type="video/mp4">
         </video>
       </div>
     </div>
@@ -285,28 +285,28 @@ dialog::backdrop{background:rgba(2,4,9,.92);backdrop-filter:blur(8px)}
     </div>
     <div class="reels rv" id="reels">
       <article class="reel" data-full="video_5.mp4" data-title="High-Vis Reflective Coveralls (Buy / Rent)" tabindex="0" role="button" aria-label="Play video: Reflective Coveralls">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_5.mp4" type="video/mp4"></video>
+        <video class="loop" muted loop playsinline preload="auto"><source src="video_5.mp4#t=0.1" type="video/mp4"></video>
         <span class="tag-pill">Buy or Rent</span>
         <span class="play"></span>
         <div class="cap"><small>Safety Wears</small><b>Reflective Coveralls</b></div>
       </article>
 
       <article class="reel" data-full="video_4.mp4" data-title="Pro Football Boots (₦20,000 Each)" tabindex="0" role="button" aria-label="Play video: Pro Football Boots">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_4.mp4" type="video/mp4"></video>
+        <video class="loop" muted loop playsinline preload="auto"><source src="video_4.mp4#t=0.1" type="video/mp4"></video>
         <span class="tag-pill">₦20k Each</span>
         <span class="play"></span>
         <div class="cap"><small>Sports Kits</small><b>Pro Football Boots</b></div>
       </article>
 
       <article class="reel" data-full="video_2.mp4" data-title="Safety Boots, Helmets & Welding Shields" tabindex="0" role="button" aria-label="Play video: Full PPE & Welding Gear">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_2.mp4" type="video/mp4"></video>
+        <video class="loop" muted loop playsinline preload="auto"><source src="video_2.mp4#t=0.1" type="video/mp4"></video>
         <span class="tag-pill">Full PPE</span>
         <span class="play"></span>
         <div class="cap"><small>Site Protection</small><b>Boots, Helmets &amp; Shields</b></div>
       </article>
 
       <article class="reel" data-full="video_3.mp4" data-title="Corporate & Bulk Safety Stock" tabindex="0" role="button" aria-label="Play video: Fresh Bulk Arrivals">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_3.mp4" type="video/mp4"></video>
+        <video class="loop" muted loop playsinline preload="auto"><source src="video_3.mp4#t=0.1" type="video/mp4"></video>
         <span class="tag-pill">New Stock</span>
         <span class="play"></span>
         <div class="cap"><small>Wholesale</small><b>Fresh Bulk Arrivals</b></div>
@@ -432,16 +432,34 @@ dialog::backdrop{background:rgba(2,4,9,.92);backdrop-filter:blur(8px)}
 
   // loop videos play only while visible (saves data and battery)
   var vids = document.querySelectorAll("video.loop");
-  if ("IntersectionObserver" in window && !reduce) {
+  function playVid(v){
+    v.muted = true;
+    v.playsInline = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  if ("IntersectionObserver" in window) {
     var vo = new IntersectionObserver(function(es){
       es.forEach(function(e){
         var v = e.target;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-        else v.pause();
+        if (e.isIntersecting) {
+          if (v.readyState < 2) v.load();
+          playVid(v);
+        } else if (!reduce) {
+          v.pause();
+        }
       });
-    }, {threshold:.35});
-    vids.forEach(function(v){ vo.observe(v); });
+    }, {threshold:0.15});
+    vids.forEach(function(v){
+      v.load();
+      vo.observe(v);
+    });
   }
+  document.addEventListener("touchstart", function(){
+    vids.forEach(function(v){
+      if (v.paused && v.getBoundingClientRect().top < window.innerHeight) playVid(v);
+    });
+  }, {passive:true});
 
   // lightbox with full video + direct WhatsApp button for that item
   var lb = document.getElementById("lb"), lbv = document.getElementById("lbVideo"), lbOrder = document.getElementById("lbOrder");
