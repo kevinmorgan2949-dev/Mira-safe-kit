@@ -1,501 +1,81 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mira's Kit | Safety Wears, Sports &amp; Gym Kits</title>
-<meta name="description" content="Mira's Kit (@mirasppekit) sells and rents industrial safety wears, reflective coveralls, safety boots, helmets, football boots, jerseys, and gym kits.">
-<meta name="theme-color" content="#04060b">
-
-<!-- DEMO ONLY: remove this line when the site goes live, or Google will not index it -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira's Kit | Safety wear and sport kits, Effurun</title>
+<meta name="description" content="Safety wear, lab coats, safety boots and sport kits in PTI school compound, Effurun, Warri. Buy or rent.">
 <meta name="robots" content="noindex, nofollow">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mira's Kit | Safety Wears, Sports & Gym Kits">
-<meta property="og:description" content="We sell & rent reflective coveralls, safety boots, helmets, football boots, jerseys, and gym kits. Order directly via WhatsApp.">
-<meta property="og:image" content="logo.jpg">
-
-<link rel="icon" href="logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Store",
-  "name": "Mira's Kit",
-  "alternateName": "Mira Safety Kits",
-  "description": "Sales and rental of industrial safety wears, reflective coveralls, safety boots, helmets, football boots, jerseys, and gym kits.",
-  "telephone": "+2349065363225",
-  "image": "logo.jpg",
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "08:00",
-    "closes": "19:00"
-  }],
-  "sameAs": ["https://www.tiktok.com/@mirasppekit"]
-}
-</script>
-
-<style>
-:root{
-  --bg:#04060b; --panel:#0c111d; --panel2:#111827;
-  --line:rgba(245,158,11,.18);
-  --gold:#f59e0b; --gold2:#fcd34d; --ember:#ea580c;
-  --text:#eef2f9; --muted:#9ca3af;
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
-
-/* ambient glow behind everything */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-   radial-gradient(60vmax 40vmax at 85% -10%, rgba(245,158,11,.16), transparent 60%),
-   radial-gradient(50vmax 35vmax at -10% 40%, rgba(234,88,12,.10), transparent 60%);}
-
-/* header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.solid{background:rgba(4,6,11,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.4rem;font-weight:600;letter-spacing:.3px}
-.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
-.brand-mark{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--ember));color:#04060b;display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:.9rem}
-nav{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
-nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s;font-family:var(--sans)}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(135deg,var(--gold),var(--ember));color:#04060b;box-shadow:0 8px 28px rgba(245,158,11,.25)}
-.btn-primary:hover{box-shadow:0 12px 34px rgba(245,158,11,.38)}
-.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-.btn-ghost:hover{background:rgba(255,255,255,.07)}
-.bar .btn{padding:9px 18px;font-size:.88rem}
-@media(max-width:760px){nav{display:none}}
-
-/* hero */
-.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 60px;overflow-x:clip}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.7rem,7vw,5.1rem);line-height:1.02;margin:18px 0 20px;letter-spacing:-.5px}
-h1 em{font-style:italic;font-weight:500;background:linear-gradient(120deg,var(--gold2),#fff 55%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);font-size:1.08rem;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.proof{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
-.proof b{display:block;font-family:var(--serif);font-size:1.85rem;font-weight:600;line-height:1;color:var(--gold2)}
-.proof span{font-size:.8rem;color:var(--muted)}
-
-.stage{position:relative;height:min(78vh,620px);min-height:430px}
-.card-v{position:absolute;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 6px rgba(245,158,11,.03)}
-.card-v video{width:100%;height:100%;object-fit:cover}
-.card-main{inset:0 22% 0 0;animation:float 7s ease-in-out infinite}
-.card-side{width:42%;height:52%;right:0;bottom:-4%;animation:float 8s ease-in-out -3s infinite;border-color:rgba(245,158,11,.45)}
-.glow{position:absolute;width:60%;aspect-ratio:1;right:-8%;top:-6%;background:radial-gradient(circle,rgba(245,158,11,.32),transparent 65%);filter:blur(20px);z-index:-1;animation:pulse 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@media(max-width:860px){
-  .hero-grid{grid-template-columns:1fr;gap:30px}
-  .stage{height:430px}
-  .card-main{inset:0 26% 0 0}
-}
-
-/* marquee */
-.marquee{border-block:1px solid var(--line);overflow:hidden;background:rgba(245,158,11,.02)}
-.track{display:flex;gap:44px;width:max-content;padding:18px 0;animation:slide 32s linear infinite;font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--muted)}
-.track span::after{content:"✦";color:var(--gold);margin-left:44px;font-style:normal;font-size:.8em}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* sections */
-section{padding:96px 0}
-.head{max-width:640px;margin-bottom:46px}
-h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;margin:14px 0 12px}
-.sub{color:var(--muted)}
-
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.svc{padding:26px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--panel),transparent);transition:transform .3s,border-color .3s}
-.svc:hover{transform:translateY(-6px);border-color:rgba(245,158,11,.55)}
-.svc .n{font-family:var(--serif);font-size:2.4rem;color:var(--gold);line-height:1}
-.svc h3{font-family:var(--serif);font-size:1.5rem;margin:12px 0 6px;font-weight:600}
-.svc p{font-size:.93rem;color:var(--muted)}
-@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.services{grid-template-columns:1fr}}
-
-/* reels */
-.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;margin-inline:-16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.reel{flex:0 0 min(260px,72vw);scroll-snap-align:center;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:pointer;transition:transform .3s,border-color .3s}
-.reel:hover{transform:translateY(-6px);border-color:rgba(245,158,11,.65)}
-.reel video{width:100%;height:100%;object-fit:cover}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85))}
-.reel .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}
-.reel .cap small{color:var(--gold2);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
-.reel .cap b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.15;margin-top:2px}
-.play{position:absolute;z-index:2;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(245,158,11,.45);display:grid;place-items:center;backdrop-filter:blur(6px)}
-.play::before{content:"";border-left:12px solid var(--gold2);border-block:7px solid transparent;margin-left:3px}
-.tag-pill{position:absolute;z-index:2;top:14px;left:14px;padding:4px 10px;border-radius:999px;background:rgba(4,6,11,.75);border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--gold2);backdrop-filter:blur(6px)}
-.hint{font-size:.85rem;color:var(--muted);margin-top:4px}
-@media(min-width:1000px){.reels{overflow:visible;margin-inline:0;padding-inline:0}.reel{flex:1}}
-
-/* highlights + process */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.rate{padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
-.rate .big{font-family:var(--serif);font-size:3.2rem;line-height:1;font-weight:600;color:var(--gold2)}
-.stars{color:var(--gold);letter-spacing:3px}
-.quote{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:#d1d7e4;font-family:var(--serif);font-style:italic;font-size:1.22rem;line-height:1.4}
-.quote cite{display:block;margin-top:8px;font:normal .78rem var(--sans);color:var(--muted);letter-spacing:.08em}
-.steps{counter-reset:s;display:grid;gap:12px}
-.step{counter-increment:s;display:flex;gap:16px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(90deg,var(--panel),transparent)}
-.step::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(245,158,11,.14);color:var(--gold2);font-family:var(--serif);font-size:1.3rem;font-weight:600;border:1px solid rgba(245,158,11,.35)}
-.step b{font-family:var(--serif);font-size:1.3rem;font-weight:600}
-.step p{color:var(--muted);font-size:.93rem}
-@media(max-width:860px){.split{grid-template-columns:1fr}}
-
-/* contact */
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
-.info{display:grid;gap:18px;margin-top:26px}
-.info div{display:flex;gap:14px;color:var(--muted);font-size:.95rem}
-.info b{color:var(--text);display:block;font-weight:600}
-form{padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--panel);display:grid;gap:14px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{font-size:.8rem;color:var(--muted);display:grid;gap:6px}
-input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#060a14;color:var(--text);font:inherit;font-size:.95rem;outline:none;transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:96px;resize:vertical}
-.note{font-size:.78rem;color:var(--muted)}
-@media(max-width:860px){.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);font-size:.85rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-/* floating whatsapp */
-.wa{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:transform .2s}
-.wa:hover{transform:scale(1.08)}
-.wa svg{width:30px;height:30px;fill:#fff}
-
-/* lightbox */
-dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;padding:0;color:#fff}
-dialog::backdrop{background:rgba(2,4,9,.92);backdrop-filter:blur(8px)}
-.lb{height:100%;display:grid;place-items:center;padding:20px;position:relative;gap:14px;align-content:center}
-.lb video{max-height:76vh;max-width:min(92vw,440px);border-radius:18px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid var(--line)}
-.lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:1.4rem;cursor:pointer}
-
-/* reveal animation */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-.load{animation:rise .9s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
-</style>
-</head>
-<body>
-
-<header id="top">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Mira's Kit home">
-      <div class="brand-mark">MK</div>
-      Mira's Kit
-    </a>
-    <nav aria-label="Main">
-      <a href="#services">Categories</a>
-      <a href="#work">Live Showroom</a>
-      <a href="#reviews">Why Mira</a>
-      <a href="#contact">Order / Rent</a>
-    </nav>
-    <a class="btn btn-primary" href="#contact">Order on WhatsApp</a>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Mira's Kit","telephone":"+2349065363225","description":"Safety wear, lab coats, safety boots and sport kits in PTI school compound, Effurun, Warri.","areaServed":"Effurun, Warri"}</script>
+</head><body>
+<div class="sample">Sample design by Kelvin, not a live website. Prices and details are placeholders until confirmed.</div>
+<div class="util"><div class="wrap"><div class="l"><a href="tel:+2349065363225">Call: 09065363225</a><span>School compound, PTI, Effurun, Warri</span></div><div class="r"><a href="https://www.tiktok.com/@mirasppekit" target="_blank" rel="noopener">TikTok: @mirasppekit</a><a href="contact.html">Contact</a></div></div></div>
+<header class="top">
+ <div class="hd">
+  <a class="logo" href="index.html"><span class="mk">M</span><span><b>Mira's Kit</b><small>Safety &amp; sport wear</small></span></a>
+  <form class="search" id="hsearch" action="products.html" role="search"><input id="hq" name="q" type="search" placeholder="Search coveralls, boots, helmets, jerseys…" aria-label="Search products"><button type="submit">Search</button></form>
+  <div class="hd-actions">
+   <button class="btn o enq-btn" type="button">Enquiry list <span class="cnt">0</span></button>
+   <a class="btn g wa" href="https://wa.me/2349065363225" target="_blank" rel="noopener">WhatsApp</a>
+   <button class="burger" aria-label="Menu"><span></span></button>
   </div>
+ </div>
+ <nav class="main"><div class="wrap"><a href="index.html" class="on">Home</a><a href="products.html">Products</a><a href="services.html">Buy & Rent</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="cta" href="https://wa.me/2349065363225" target="_blank" rel="noopener">Order on WhatsApp →</a></div></nav>
 </header>
 
-<main>
-<!-- HERO -->
-<section class="hero" style="padding-block:110px 60px">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow load">Safety Wears • Sports • Gym Kits</span>
-      <h1 class="load" style="animation-delay:.1s">Gear up, <em>safely</em> &amp; in style.</h1>
-      <p class="lead load" style="animation-delay:.2s">We sell and rent heavy-duty reflective coveralls, steel-toe safety boots, helmets, welding shields, football boots, jerseys, and gym fits—ready for instant dispatch.</p>
-      <div class="cta load" style="animation-delay:.3s">
-        <a class="btn btn-primary" href="#contact">Order or Rent Now</a>
-        <a class="btn btn-ghost" href="#work">Watch Showroom</a>
-      </div>
-      <div class="proof load" style="animation-delay:.4s">
-        <div><b>Buy / Rent</b><span>Flexible packages</span></div>
-        <div><b>₦20k</b><span>Football boots</span></div>
-        <div><b>2,600+</b><span>TikTok community</span></div>
-      </div>
-    </div>
-
-    <div class="stage load" style="animation-delay:.25s" aria-hidden="true">
-      <div class="glow"></div>
-      <div class="card-v card-main">
-        <video class="loop" autoplay muted loop playsinline preload="metadata">
-          <source src="video_1.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="card-v card-side">
-        <video class="loop" autoplay muted loop playsinline preload="metadata">
-          <source src="video_2.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Reflective Coveralls</span><span>Safety Boots</span><span>Helmets &amp; Welding Shields</span><span>Football Boots (₦20k)</span><span>Jerseys</span><span>Lab Coats</span><span>Gym Kits</span>
-    <span>Reflective Coveralls</span><span>Safety Boots</span><span>Helmets &amp; Welding Shields</span><span>Football Boots (₦20k)</span><span>Jerseys</span><span>Lab Coats</span><span>Gym Kits</span>
-  </div>
-</div>
-
-<!-- CATEGORIES -->
-<section id="services">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">What we deal in</span>
-      <h2>Industrial protection &amp; athletic performance.</h2>
-      <p class="sub">Single pieces, team kits, or corporate bulk orders—available for purchase or short-term rental.</p>
-    </div>
-    <div class="services">
-      <div class="svc rv"><div class="n">01</div><h3>Safety Wears</h3><p>High-visibility reflective coveralls, lab coats, safety boots, hard hats, gloves, and welding shields.</p></div>
-      <div class="svc rv d1"><div class="n">02</div><h3>PPE Rentals</h3><p>Need coveralls, helmets, or safety boots for a short project or site inspection? Rent flexibly.</p></div>
-      <div class="svc rv d2"><div class="n">03</div><h3>Sports Kits</h3><p>Pro football boots (₦20,000 each), team jerseys, soccer balls, and matchday kit bags.</p></div>
-      <div class="svc rv d3"><div class="n">04</div><h3>Gym Fits</h3><p>Breathable workout sets, sneakers, skipping ropes, and activewear for daily training.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE SHOWROOM / REELS -->
-<section id="work" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Live Showroom</span>
-      <h2>See the gear in motion.</h2>
-      <p class="sub">Real stock from our showroom. Tap any video to watch in full screen with sound and order directly.</p>
-    </div>
-    <div class="reels rv" id="reels">
-      <article class="reel" data-full="video_5.mp4" data-title="High-Vis Reflective Coveralls (Buy / Rent)" tabindex="0" role="button" aria-label="Play video: Reflective Coveralls">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_5.mp4" type="video/mp4"></video>
-        <span class="tag-pill">Buy or Rent</span>
-        <span class="play"></span>
-        <div class="cap"><small>Safety Wears</small><b>Reflective Coveralls</b></div>
-      </article>
-
-      <article class="reel" data-full="video_4.mp4" data-title="Pro Football Boots (₦20,000 Each)" tabindex="0" role="button" aria-label="Play video: Pro Football Boots">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_4.mp4" type="video/mp4"></video>
-        <span class="tag-pill">₦20k Each</span>
-        <span class="play"></span>
-        <div class="cap"><small>Sports Kits</small><b>Pro Football Boots</b></div>
-      </article>
-
-      <article class="reel" data-full="video_2.mp4" data-title="Safety Boots, Helmets & Welding Shields" tabindex="0" role="button" aria-label="Play video: Full PPE & Welding Gear">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_2.mp4" type="video/mp4"></video>
-        <span class="tag-pill">Full PPE</span>
-        <span class="play"></span>
-        <div class="cap"><small>Site Protection</small><b>Boots, Helmets &amp; Shields</b></div>
-      </article>
-
-      <article class="reel" data-full="video_3.mp4" data-title="Corporate & Bulk Safety Stock" tabindex="0" role="button" aria-label="Play video: Fresh Bulk Arrivals">
-        <video class="loop" muted loop playsinline preload="metadata"><source src="video_3.mp4" type="video/mp4"></video>
-        <span class="tag-pill">New Stock</span>
-        <span class="play"></span>
-        <div class="cap"><small>Wholesale</small><b>Fresh Bulk Arrivals</b></div>
-      </article>
-    </div>
-    <p class="hint">Swipe to see more →</p>
-  </div>
-</section>
-
-<!-- HIGHLIGHTS + PROCESS -->
-<section id="reviews">
-  <div class="wrap split">
-    <div class="rate rv">
-      <span class="eyebrow">Trusted Supplier</span>
-      <div style="display:flex;align-items:center;gap:16px;margin-top:16px">
-        <div class="big">100%</div>
-        <div><div class="stars">★★★★★</div><span class="sub" style="font-size:.85rem">Verified Showroom Stock • @mirasppekit</span></div>
-      </div>
-      <p class="quote">“Heavy-duty reflective coveralls, steel-toe boots, and welding gear—tested and ready for site work or short-term rentals.”<cite>SAFETY &amp; PPE DIVISION</cite></p>
-      <p class="quote">“Clean football boots, jerseys, and gym wear delivered fast without guesswork.”<cite>SPORTS &amp; GYM DIVISION</cite></p>
-    </div>
-    <div>
-      <div class="head rv" style="margin-bottom:22px">
-        <span class="eyebrow">How it works</span>
-        <h2 style="font-size:clamp(1.8rem,3.6vw,2.5rem)">Fast orders, from video to delivery.</h2>
-      </div>
-      <div class="steps">
-        <div class="step rv"><div><b>Pick your item &amp; option</b><p>Select whether you are buying or renting, plus your preferred size, color, or quantity.</p></div></div>
-        <div class="step rv d1"><div><b>Confirm on WhatsApp</b><p>Your selection opens straight in Mira's WhatsApp chat with instant stock and price confirmation.</p></div></div>
-        <div class="step rv d2"><div><b>Pickup or fast delivery</b><p>Receive your safety kits, boots, or gym fits promptly so you never miss a shift or match.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT / ORDER FORM -->
-<section id="contact" style="padding-top:20px">
-  <div class="wrap contact">
-    <div class="rv">
-      <span class="eyebrow">Order or Rent</span>
-      <h2>Get your kit ready today.</h2>
-      <p class="sub">Fill in the form and it opens a WhatsApp message to Mira's Kit with your exact order details.</p>
-      <div class="info">
-        <div><span>📞</span><p><b>Call or WhatsApp</b><a href="tel:+2349065363225">0906 536 3225</a></p></div>
-        <div><span>🛡️</span><p><b>Service Options</b>Direct Purchase (Single / Bulk) &amp; Equipment Rental</p></div>
-        <div><span>🎵</span><p><b>TikTok Showroom</b><a href="https://www.tiktok.com/@mirasppekit" target="_blank" rel="noopener">@mirasppekit</a></p></div>
-      </div>
-    </div>
-
-    <form id="quote" class="rv d1">
-      <div class="row">
-        <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Chinedu"></label>
-        <label>Order type
-          <select name="mode" required>
-            <option value="Buy">Buy (Purchase)</option>
-            <option value="Rent">Rent (Short-term)</option>
-            <option value="Bulk / Corporate">Bulk / Corporate Supply</option>
-          </select>
-        </label>
-      </div>
-      <div class="row">
-        <label>Category / Item
-          <select name="type" required>
-            <option value="">Choose item</option>
-            <option>Reflective Coveralls</option>
-            <option>Safety Boots</option>
-            <option>Helmets / Welding Shields</option>
-            <option>Football Boots (₦20k)</option>
-            <option>Jerseys / Sports Kit</option>
-            <option>Gym Fits / Sneakers</option>
-            <option>Full PPE Bundle</option>
-          </select>
-        </label>
-        <label>Size &amp; Quantity<input name="size" placeholder="e.g. Size 43 / 2 pieces"></label>
-      </div>
-      <label>Delivery location &amp; notes<textarea name="msg" placeholder="Color preference, rental dates, or delivery address…"></textarea></label>
-      <button class="btn btn-primary" type="submit" style="justify-content:center">Send Order on WhatsApp</button>
-      <p class="note">This opens WhatsApp directly with your message. Nothing is stored on this website.</p>
-    </form>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Mira's Kit (@mirasppekit). Safety Wears, Sports &amp; Gym Kits.</span>
-    <span>Website by KM GRAPHIX</span>
-  </div>
-</footer>
-
-<a class="wa" href="https://wa.me/2349065363225?text=Hello%20Mira's%20Kit%2C%20I'd%20like%20to%20order%20or%20rent%20some%20kits." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-7 6v-6H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg>
-</a>
-
-<dialog id="lb" aria-label="Video player">
-  <div class="lb">
-    <button type="button" class="lb-close" id="lbClose" aria-label="Close video">×</button>
-    <video id="lbVideo" controls playsinline preload="none"></video>
-    <a id="lbOrder" class="btn btn-primary" href="#" target="_blank" rel="noopener">Order This Item on WhatsApp</a>
-  </div>
-</dialog>
-
-<script>
-(function(){
-  var NUMBER = "2349065363225";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  document.getElementById("yr").textContent = new Date().getFullYear();
-
-  // header turns solid on scroll
-  var header = document.querySelector("header");
-  function onScroll(){ header.classList.toggle("solid", window.scrollY > 24); }
-  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
-
-  // reveal on scroll
-  var rv = document.querySelectorAll(".rv");
-  if ("IntersectionObserver" in window && !reduce) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
-    }, {threshold:.12});
-    rv.forEach(function(el){ io.observe(el); });
-  } else { rv.forEach(function(el){ el.classList.add("in"); }); }
-
-  // loop videos load and play only while visible
-  var vids = document.querySelectorAll("video.loop");
-  function playVid(v){
-    v.muted = true;
-    v.playsInline = true;
-    if (v.readyState === 0) v.load();
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){});
-  }
-  if ("IntersectionObserver" in window) {
-    var vo = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        var v = e.target;
-        if (e.isIntersecting) {
-          playVid(v);
-        } else if (!reduce) {
-          v.pause();
-        }
-      });
-    }, {threshold:0.15});
-    vids.forEach(function(v){ vo.observe(v); });
-  } else {
-    vids.forEach(playVid);
-  }
-  document.addEventListener("touchstart", function(){
-    vids.forEach(function(v){
-      if (v.paused && v.getBoundingClientRect().top < window.innerHeight) playVid(v);
-    });
-  }, {passive:true});
-
-  // lightbox with full video + direct WhatsApp button for that item
-  var lb = document.getElementById("lb"), lbv = document.getElementById("lbVideo"), lbOrder = document.getElementById("lbOrder");
-  function openLb(src, title){
-    lbv.src = src;
-    var text = encodeURIComponent("Hello Mira's Kit! I saw \"" + (title || "this item") + "\" on your website and I'd like to order/rent it.");
-    lbOrder.href = "https://wa.me/" + NUMBER + "?text=" + text;
-    if (lb.showModal) lb.showModal(); else lb.setAttribute("open","");
-    var p = lbv.play(); if (p && p.catch) p.catch(function(){});
-  }
-  function closeLb(){
-    lbv.pause(); lbv.removeAttribute("src"); lbv.load();
-    if (lb.close) lb.close(); else lb.removeAttribute("open");
-  }
-  document.querySelectorAll(".reel").forEach(function(r){
-    r.addEventListener("click", function(){ openLb(r.dataset.full, r.dataset.title); });
-    r.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLb(r.dataset.full, r.dataset.title);} });
-  });
-  document.getElementById("lbClose").addEventListener("click", closeLb);
-  lb.addEventListener("click", function(e){ if(e.target.classList.contains("lb")) closeLb(); });
-  lb.addEventListener("cancel", function(){ lbv.pause(); });
-
-  // order form -> WhatsApp
-  document.getElementById("quote").addEventListener("submit", function(e){
-    e.preventDefault();
-    var f = new FormData(e.target);
-    var lines = [
-      "Hello Mira's Kit, I'd like to place an order.",
-      "Name: " + f.get("name"),
-      "Action: " + f.get("mode"),
-      "Item: " + f.get("type"),
-      f.get("size") ? "Size / Qty: " + f.get("size") : "",
-      f.get("msg") ? "Notes: " + f.get("msg") : ""
-    ].filter(Boolean);
-    window.open("https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
-  });
-})();
-</script>
-</body>
-</html>
+<section class="hero"><div class="wrap">
+ <div><span class="eyebrow">PTI school compound · Effurun, Warri</span>
+ <h1>Safety wear and sport kits, <em>ready when you need them.</em></h1>
+ <p class="lead">Coveralls, lab coats, safety boots, helmets, welding gear and football kits. Buy what you need, or rent the items you only use for a practical.</p>
+ <div class="cta-row"><a class="btn y" href="products.html">Browse products</a><a class="btn w" href="https://wa.me/2349065363225" target="_blank" rel="noopener">Order on WhatsApp</a></div></div>
+ <div class="hero-media"><button class="frame vid" style="display:block;padding:0" type="button" data-full="mira-coveralls-full.mp4" data-poster="mira-coveralls.jpg" data-cap="Coveralls"><video data-loop src="mira-coveralls-loop.mp4" poster="mira-coveralls.jpg" muted loop playsinline preload="metadata"></video></button><div class="tag-float">Buy or rent</div></div>
+</div></section>
+<section class="trust"><div class="wrap">
+ <div><i>🛒</i><p><b>Buy or rent</b><span>Choose what suits your budget</span></p></div>
+ <div><i>💬</i><p><b>Order on WhatsApp</b><span>Send your list, get a reply</span></p></div>
+ <div><i>📍</i><p><b>Pick up in PTI</b><span>School compound, Effurun</span></p></div>
+ <div><i>⚽</i><p><b>Safety &amp; sport</b><span>Workwear to football kit</span></p></div>
+</div></section>
+<section class="sec"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Categories</span><h2>Shop by category</h2><p>Everything a student or tradesperson needs for practicals, workshops and the pitch.</p></div>
+ <div class="cats">
+  <a class="cat" href="products.html?cat=workwear"><div class="im"><img src="mira-coveralls.jpg" alt="Coveralls"></div><div class="bd"><h3>Workwear &amp; lab coats</h3><p>Coveralls and lab coats.</p><span class="go">View products →</span></div></a>
+  <a class="cat" href="products.html?cat=footwear"><div class="im"><img src="mira-boots.jpg" alt="Boots"></div><div class="bd"><h3>Footwear</h3><p>Safety boots and football boots.</p><span class="go">View products →</span></div></a>
+  <a class="cat" href="products.html?cat=protection"><div class="im"><img src="mira-welding.jpg" alt="Welding gear"></div><div class="bd"><h3>Head &amp; hand protection</h3><p>Helmets and welding gloves.</p><span class="go">View products →</span></div></a>
+  <a class="cat" href="products.html?cat=sport"><div class="im"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 22l9 7-3 11H26l-3-11zM32 10v12M10 28l13 1M54 28l-13 1M18 50l8-10M46 50l-8-10"/></svg></div><div class="bd"><h3>Sport kits</h3><p>Jerseys, gloves, balls and training wear.</p><span class="go">View products →</span></div></a>
+ </div></div></section>
+<section class="sec soft"><div class="wrap">
+ <div class="sec-head row"><div><span class="eyebrow">Popular items</span><h2>Featured products</h2></div><a class="btn o" href="products.html">View all products</a></div>
+ <div class="grid four" id="fgrid"></div></div></section>
+<section class="sec"><div class="wrap split">
+ <div><span class="eyebrow">Buy or rent</span><h2>Only need it for one practical? Rent it.</h2>
+ <p style="color:var(--mute);margin-top:10px">Some items, such as coveralls, lab coats, safety boots and helmets, can be rented. Others are for sale only. Ask us and we will tell you what is available.</p>
+ <ul class="ticks"><li>Buy items you will use all session</li><li>Rent items for a single practical or project</li><li>Confirm availability and price on WhatsApp</li></ul>
+ <a class="btn n" style="margin-top:14px" href="services.html">See how buying and renting works</a></div>
+ <div class="box"><h3>How to order</h3><ol><li>Add items to your enquiry list</li><li>Send the list on WhatsApp</li><li>We confirm stock and price</li><li>Pick up in the PTI school compound</li></ol></div>
+</div></section>
+<section class="sec soft"><div class="wrap">
+ <div class="sec-head row"><div><span class="eyebrow">Gallery</span><h2>See the kit in action</h2></div><a class="btn o" href="gallery.html">Open gallery</a></div>
+ <div class="vids"><button class="vid" type="button" data-full="mira-coveralls-full.mp4" data-poster="mira-coveralls.jpg" data-cap="Coveralls"><video data-loop src="mira-coveralls-loop.mp4" poster="mira-coveralls.jpg" muted loop playsinline preload="metadata"></video><span>Coveralls</span></button><button class="vid" type="button" data-full="mira-welding-full.mp4" data-poster="mira-welding.jpg" data-cap="Welding gear"><video data-loop src="mira-welding-loop.mp4" poster="mira-welding.jpg" muted loop playsinline preload="metadata"></video><span>Welding gear</span></button><button class="vid" type="button" data-full="mira-unboxing-full.mp4" data-poster="mira-unboxing.jpg" data-cap="New stock unboxing"><video data-loop src="mira-unboxing-loop.mp4" poster="mira-unboxing.jpg" muted loop playsinline preload="metadata"></video><span>New stock unboxing</span></button><button class="vid" type="button" data-full="mira-boots-full.mp4" data-poster="mira-boots.jpg" data-cap="Boots"><video data-loop src="mira-boots-loop.mp4" poster="mira-boots.jpg" muted loop playsinline preload="metadata"></video><span>Boots</span></button></div>
+</div></section>
+<section class="band"><div class="wrap"><div><h2>Need something specific?</h2><p>Tell us what you need on WhatsApp and we will reply with availability and price.</p></div><a class="btn y" href="https://wa.me/2349065363225" target="_blank" rel="noopener">Chat on WhatsApp</a></div></section><dialog class="vd" id="vdlg"><div class="cap" id="vdc"></div><button class="x" id="vdx" aria-label="Close">✕</button><button class="pn pv" id="vdp" aria-label="Previous">‹</button><button class="pn nx" id="vdn" aria-label="Next">›</button><video id="vdv" controls playsinline></video></dialog>
+<footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><a class="logo" href="index.html"><span class="mk">M</span><span><b>Mira's Kit</b><small>Safety &amp; sport wear</small></span></a>
+   <p class="ab">Protective wear and sport kits for students and professionals in the PTI school compound, Effurun. Buy or rent.</p></div>
+  <div><h4>Shop</h4><ul><li><a href="products.html?cat=workwear">Workwear &amp; lab coats</a></li><li><a href="products.html?cat=footwear">Footwear</a></li><li><a href="products.html?cat=protection">Head &amp; hand protection</a></li><li><a href="products.html?cat=sport">Sport kits</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="services.html">Buy &amp; Rent</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html#faq">FAQ</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="tel:+2349065363225">09065363225</a></li><li><a href="https://wa.me/2349065363225" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="https://www.tiktok.com/@mirasppekit" target="_blank" rel="noopener">TikTok @mirasppekit</a></li><li>School compound, PTI, Effurun, Warri</li></ul></div>
+ </div>
+ <div class="legal"><span>© Mira's Kit. All rights reserved.</span><span>Sample website design by Kelvin</span></div>
+</div></footer>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Enquiry list">
+ <header><h3>Your enquiry list</h3><button class="x" id="drClose" aria-label="Close">✕</button></header>
+ <div class="list" id="drList"></div>
+ <div class="foot" id="drFoot"><input id="drName" placeholder="Your name"><textarea id="drNotes" placeholder="Sizes, colours, date needed, anything else"></textarea>
+  <button class="btn g" id="drSend" type="button">Send enquiry on WhatsApp</button><button class="rm" id="drClear" type="button" style="font-size:.82rem;text-decoration:underline;color:var(--mute)">Clear list</button></div>
+</aside>
+<script src="app.js"></script>
+</body></html>
