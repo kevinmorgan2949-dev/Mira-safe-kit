@@ -1,250 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Mira's Kit — Admin</title>
-  <meta name="description" content="Private Mira's Kit store administration.">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap');
-    :root{color-scheme:dark;--bg:#04060b;--panel:#0a1020;--line:rgba(120,160,255,.16);--blue:#3b82f6;--blue2:#79b0ff;--ember:#ff4a1c;--text:#e9edf6;--muted:#97a2ba;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--danger:#ff6262}
-    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font:14px/1.6 var(--sans);background:radial-gradient(60vmax 40vmax at 90% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(50vmax 35vmax at -10% 40%,rgba(255,74,28,.07),transparent 60%),var(--bg)}
-    a{color:var(--blue2);text-decoration:none}a:hover{color:#fff}.wrap{width:min(1080px,100% - 32px);margin:0 auto;padding:34px 0 64px}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ember);color:#fff;font:600 23px var(--serif);box-shadow:0 8px 26px rgba(255,74,28,.25)}
-    h1,h2,h3{line-height:1.15;margin:0 0 10px}h1{font:600 2rem var(--serif);letter-spacing:.1px}h2{font:600 1.75rem var(--serif)}h3{font:600 1.45rem var(--serif)}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{color:var(--blue2);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:7px}
-    .panel{background:linear-gradient(155deg,rgba(10,16,32,.98),rgba(7,11,21,.98));border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 22px 60px rgba(0,0,0,.22)}
-    label{display:block;color:#cbd5e8;font-size:12px;font-weight:600;margin:13px 0 6px}input,textarea,select,button{font:inherit}input:not([type=checkbox]),textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#060a14;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}input[type=file]{padding:10px}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.12)}textarea{min-height:96px;resize:vertical}input::placeholder,textarea::placeholder{color:#68758e}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.grid>div{min-width:0}.grid label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px;margin:10px 0}.grid input[type=checkbox]{accent-color:var(--ember);width:17px;height:17px}
-    button{border:1px solid transparent;border-radius:999px;padding:11px 18px;background:linear-gradient(135deg,var(--ember),#ff7a3c);color:#fff;font-weight:700;cursor:pointer;transition:transform .18s,filter .18s,background .18s;box-shadow:0 7px 22px rgba(255,74,28,.16)}button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}button.secondary{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text);box-shadow:none}button.danger{background:rgba(255,74,74,.12);border-color:rgba(255,98,98,.3);color:#ff8e8e;box-shadow:none}
-    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:rgba(59,130,246,.1);border:1px solid rgba(121,176,255,.22);color:#cfe1ff;margin:14px 0;white-space:pre-wrap}.notice.error{background:rgba(255,74,74,.09);border-color:rgba(255,98,98,.25);color:#ffaaaa}.notice.success{background:rgba(42,190,120,.09);border-color:rgba(42,190,120,.25);color:#a8f0c9}
-    #authPanel{max-width:540px;margin:64px auto}.auth-intro{margin:0 0 20px}.topline{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}.topline .muted{font-size:12px}
-    #appPanel>.panel:first-child{padding:18px 22px}.product{border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:15px;background:rgba(255,255,255,.018)}.product img,.product .img{width:100px;height:100px;object-fit:cover;border-radius:11px;background:#060a14;border:1px solid var(--line)}.product .img{display:grid;place-items:center;color:var(--muted);font-size:11px}.product h3{margin:1px 0 5px;font-size:1.35rem}.product .small{overflow-wrap:anywhere}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:rgba(59,130,246,.12);border:1px solid rgba(121,176,255,.16);color:#b9d5ff;font-size:10px;margin:8px 5px 5px 0}.product .actions{margin-top:10px}.product .actions button{padding:8px 14px;font-size:12px}
-    .section-note{font-size:12px;color:var(--muted);margin:-3px 0 16px}.form-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.rule{height:1px;background:var(--line);margin:20px 0}
-    @media(max-width:640px){.wrap{width:min(100% - 22px,1080px);padding-top:20px}.panel{padding:17px;border-radius:16px}#authPanel{margin:42px auto}.grid{grid-template-columns:1fr}.product{grid-template-columns:76px minmax(0,1fr);gap:11px;padding:11px}.product img,.product .img{width:76px;height:76px}.topline{padding-bottom:15px}h1{font-size:1.75rem}}
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top topline">
-    <div class="brand"><span class="brand-mark">M</span><div><div class="eyebrow">Private dashboard</div><h1>Mira's Kit <span style="color:var(--ember)">Admin</span></h1><div class="muted">Manage your store catalogue</div></div></div>
-    <a href="index.html">View customer website ↗</a>
-  </header>
-
-  <section id="authPanel" class="panel">
-    <div class="eyebrow">Welcome back</div><h2 id="authHeading">Admin login</h2>
-    <p class="muted auth-intro">Sign in to manage products, prices, availability and photos. New accounts require owner approval before access is enabled.</p>
-    <div id="authNotice" class="notice hidden" role="status"></div>
-    <form id="authForm">
-      <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required>
-      <label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required>
-      <div id="confirmWrap" class="hidden"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password"></div>
-      <div class="actions">
-        <button id="authSubmit" type="submit">Log in</button>
-        <button id="signupMode" class="secondary" type="button">Create account</button>
-        <button id="loginMode" class="secondary hidden" type="button">Back to login</button>
-        <button id="resetButton" class="secondary" type="button">Forgot password?</button>
-      </div>
-    </form>
-  </section>
-
-  <section id="appPanel" class="hidden">
-    <div class="panel top">
-      <div><div><div class="eyebrow">Store control</div><h2>Product catalogue</h2><div id="whoami" class="muted small"></div></div></div>
-      <button id="logoutButton" class="secondary" type="button">Log out</button>
-    </div>
-    <section class="panel">
-      <div class="form-title"><div><div class="eyebrow">Catalogue editor</div><h2 id="formHeading">Add a product</h2><p class="section-note">Add product details and upload a clear product photo.</p></div></div>
-      <div id="productNotice" class="notice hidden" role="status"></div>
-      <form id="productForm">
-        <input id="productId" type="hidden">
-        <div class="grid">
-          <div><label for="name">Product name *</label><input id="name" required maxlength="120"></div>
-          <div><label for="category">Category *</label>
-            <select id="category" required>
-              <option value="workwear">Workwear</option><option value="footwear">Footwear</option>
-              <option value="protection">Protection</option><option value="sport">Sport</option>
-            </select>
-          </div>
-          <div><label for="buyPrice">Buy price (₦)</label><input id="buyPrice" type="number" min="0" step="0.01"></div>
-          <div><label for="rentPrice">Rental price (₦)</label><input id="rentPrice" type="number" min="0" step="0.01"></div>
-        </div>
-        <label for="description">Description</label><textarea id="description" maxlength="2000"></textarea>
-        <label for="photo">Product photo</label><input id="photo" type="file" accept="image/*">
-        <div class="grid">
-          <label><input id="rentable" type="checkbox" style="width:auto"> Available for rent</label>
-          <label><input id="active" type="checkbox" checked style="width:auto"> Show on customer website</label>
-        </div>
-        <div class="actions"><button type="submit" id="saveProduct">Save product</button><button type="button" class="secondary hidden" id="cancelEdit">Cancel edit</button></div>
-      </form>
-    </section>
-    <section class="panel">
-      <div class="top"><div><div class="eyebrow">Inventory</div><h2>Products</h2></div><button type="button" class="secondary" id="refreshButton">↻ Refresh</button></div>
-      <div id="productList" class="muted">Loading products…</div>
-    </section>
-  </section>
-</div>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mira's Kit — Admin</title><meta name="description" content="Private Mira's Kit store administration."><style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#04060b;--panel:#0a1020;--line:rgba(120,160,255,.16);--blue:#3b82f6;--blue2:#79b0ff;--ember:#ff4a1c;--text:#e9edf6;--muted:#97a2ba;--danger:#ff6262}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:14px/1.6 Inter,system-ui,sans-serif;background:radial-gradient(60vmax 40vmax at 90% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(50vmax 35vmax at -10% 40%,rgba(255,74,28,.07),transparent 60%),var(--bg)}a{color:var(--blue2);text-decoration:none}.wrap{width:min(1080px,100% - 32px);margin:auto;padding:30px 0 60px}.top,.brand,.actions,.form-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{justify-content:flex-start}.mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ember);font:600 23px Georgia}.eyebrow{color:var(--blue2);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;margin:4px 0 10px}h1{font-size:2rem}h2{font-size:1.75rem}h3{font-size:1.35rem}.muted,.note{color:var(--muted)}.small,.note{font-size:12px}.panel{background:linear-gradient(155deg,rgba(10,16,32,.98),rgba(7,11,21,.98));border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 22px 60px #0003}.line{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}label{display:block;color:#cbd5e8;font-size:12px;font-weight:600;margin:13px 0 6px}input,textarea,select,button{font:inherit}input:not([type=checkbox]),textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#060a14;color:var(--text);outline:none}textarea{min-height:90px}input[type=file]{padding:10px}input[type=checkbox]{accent-color:var(--ember)}button{border:1px solid transparent;border-radius:999px;padding:10px 17px;background:linear-gradient(135deg,var(--ember),#ff7a3c);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#ffffff0a;border-color:var(--line);color:var(--text)}button.danger{background:#ff4a4a18;border-color:#ff626255;color:#ff9999}.actions{justify-content:flex-start;margin-top:14px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#3b82f61a;border:1px solid #79b0ff44;color:#cfe1ff;margin:14px 0;white-space:pre-wrap}.notice.error{background:#ff4a4a18;border-color:#ff626244;color:#ffaaaa}.notice.success{background:#2abe7818;border-color:#2abe7840;color:#a8f0c9}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.product,.rental{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#ffffff05}.product{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px}.product img,.placeholder{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#060a14;border:1px solid var(--line)}.placeholder{display:grid;place-items:center;color:var(--muted)}.pill,.status{display:inline-block;padding:4px 9px;border-radius:99px;background:#3b82f620;border:1px solid var(--line);color:#b9d5ff;font-size:10px;margin:6px 5px 5px 0}.status{margin:0;text-transform:uppercase;font-weight:700}.status.collected,.status.returned{color:#a8f0c9;background:#2abe7818}.status.return_reported{color:#ffd09c;background:#ff9a3618}.status.expired,.status.cancelled,.status.not_collected,.status.unavailable{color:#ffaaaa;background:#ff4a4a18}.rental-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin-top:12px}.rental-grid div{overflow-wrap:anywhere}.rental-grid b{color:#dce6f8}.filters{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;margin:15px 0}.empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}#authPanel{max-width:540px;margin:60px auto}@media(max-width:640px){.wrap{width:calc(100% - 22px);padding-top:18px}.panel{padding:16px}.grid,.rental-grid,.filters{grid-template-columns:1fr}.product{grid-template-columns:72px minmax(0,1fr);gap:10px}.product img,.placeholder{width:72px;height:72px}h1{font-size:1.7rem}}
+</style></head><body><main class="wrap">
+<header class="top line"><div class="brand"><span class="mark">M</span><div><div class="eyebrow">Private dashboard</div><h1>Mira's Kit <span style="color:var(--ember)">Admin</span></h1><div class="muted small">Manage products and rental requests</div></div></div><a href="index.html">View customer website ↗</a></header>
+<section id="authPanel" class="panel"><div class="eyebrow">Welcome back</div><h2 id="authHeading">Admin login</h2><p class="muted">Sign in to manage products, prices, photos and rentals. New accounts require owner approval.</p><div id="authNotice" class="notice hidden"></div><form id="authForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required><div id="confirmWrap" class="hidden"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8"></div><div class="actions"><button id="authSubmit">Log in</button><button id="signupMode" type="button" class="secondary">Create account</button><button id="loginMode" type="button" class="secondary hidden">Back to login</button><button id="resetButton" type="button" class="secondary">Forgot password?</button></div></form></section>
+<section id="appPanel" class="hidden"><section class="panel top"><div><div class="eyebrow">Store control</div><h2>Dashboard</h2><div id="whoami" class="muted small"></div></div><button id="logoutButton" class="secondary">Log out</button></section>
+<section class="panel"><div class="eyebrow">Catalogue editor</div><h2 id="formHeading">Add a product</h2><p class="note">Add product details and upload a clear product photo.</p><div id="productNotice" class="notice hidden"></div><form id="productForm"><input id="productId" type="hidden"><div class="grid"><div><label for="name">Product name *</label><input id="name" required maxlength="120"></div><div><label for="category">Category *</label><select id="category"><option value="workwear">Workwear</option><option value="footwear">Footwear</option><option value="protection">Protection</option><option value="sport">Sport</option></select></div><div><label for="buyPrice">Buy price (₦)</label><input id="buyPrice" type="number" min="0" step="0.01"></div><div><label for="rentPrice">Rental price (₦)</label><input id="rentPrice" type="number" min="0" step="0.01"></div></div><label for="description">Description</label><textarea id="description" maxlength="2000"></textarea><label for="photo">Product photo</label><input id="photo" type="file" accept="image/*"><div class="grid"><label><input id="rentable" type="checkbox"> Available for rent</label><label><input id="active" type="checkbox" checked> Show on customer website</label></div><div class="actions"><button id="saveProduct">Save product</button><button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button></div></form></section>
+<section class="panel"><div class="top"><div><div class="eyebrow">Inventory</div><h2>Products</h2></div><button id="refreshButton" class="secondary" type="button">↻ Refresh</button></div><div id="productList" class="muted">Loading products…</div></section>
+<section class="panel" id="rentalManagement"><div class="top"><div><div class="eyebrow">Rental operations</div><h2>Rental requests</h2><p class="note">Confirm collection only after the customer physically receives the item. Confirm return after checking the item.</p></div><button id="refreshRentals" class="secondary" type="button">↻ Refresh rentals</button></div><div id="rentalNotice" class="notice hidden"></div><div class="filters"><input id="rentalSearch" type="search" placeholder="Search reference, customer, phone or item"><select id="rentalStatus"><option value="all">All rental requests</option><option value="awaiting_collection">Awaiting collection</option><option value="collected">Collected</option><option value="return_reported">Return reported</option><option value="returned">Returned</option><option value="expired">Expired</option><option value="cancelled">Cancelled</option><option value="not_collected">Not collected</option><option value="unavailable">Unavailable</option></select></div><div id="rentalList" class="muted">Loading rental requests…</div></section></section></main>
 <script type="module">
-  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-  const SUPABASE_URL = "https://ejnuxqsrcbdvlqquuhle.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_qV8KXy-kHlSkuMhpO8j6RA_aOVJJEG1";
-  const STORAGE_BUCKET = "kits_storage";
-  const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-  const $ = id => document.getElementById(id);
-  let authMode = "login";
-  let currentUser = null;
-
-  function showNotice(id, message, type = "") {
-    const el = $(id); el.textContent = message; el.className = "notice" + (type ? " " + type : "");
-  }
-  function clearNotice(id) { $(id).className = "notice hidden"; }
-  function setAuthMode(mode) {
-    authMode = mode;
-    const signup = mode === "signup";
-    $("authHeading").textContent = signup ? "Create your account" : "Admin login";
-    $("authSubmit").textContent = signup ? "Create account" : "Log in";
-    $("confirmWrap").classList.toggle("hidden", !signup);
-    $("signupMode").classList.toggle("hidden", signup);
-    $("loginMode").classList.toggle("hidden", !signup);
-    $("resetButton").classList.toggle("hidden", signup);
-    $("password").autocomplete = signup ? "new-password" : "current-password";
-    clearNotice("authNotice");
-  }
-  $("signupMode").onclick = () => setAuthMode("signup");
-  $("loginMode").onclick = () => setAuthMode("login");
-
-  $("authForm").addEventListener("submit", async e => {
-    e.preventDefault(); clearNotice("authNotice");
-    const email = $("email").value.trim();
-    const password = $("password").value;
-    try {
-      if (authMode === "signup") {
-        if (password !== $("confirmPassword").value) throw new Error("The passwords do not match.");
-        const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
-        if (error) throw error;
-        const signupMessage = data.session
-          ? "Account created. Your account still needs owner approval before admin access is enabled."
-          : "Registration submitted. Check your email to confirm your account. After confirmation, the owner account must be approved in Supabase before it can manage the store.";
-        setAuthMode("login");
-        showNotice("authNotice", signupMessage, "success");
-      } else {
-        const { error } = await db.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        await refreshSession();
-      }
-    } catch (err) { showNotice("authNotice", err.message || "Authentication failed.", "error"); }
-  });
-
-  $("resetButton").onclick = async () => {
-    const email = $("email").value.trim();
-    if (!email) return showNotice("authNotice", "Enter your email address first.");
-    const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    showNotice("authNotice", error ? error.message : "If an account exists for that email, a password-reset link has been sent.", error ? "error" : "success");
-  };
-
-  async function refreshSession() {
-    const { data: { session } } = await db.auth.getSession();
-    currentUser = session?.user || null;
-    if (!currentUser) { $("authPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); return; }
-    const { data: adminRow, error } = await db.from("miras_admins").select("user_id").eq("user_id", currentUser.id).maybeSingle();
-    if (error) {
-      showNotice("authNotice", "Could not verify administrator access. Run the supplied Supabase SQL and check the admin approval step.", "error");
-      $("authPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); return;
-    }
-    if (!adminRow) {
-      await db.auth.signOut();
-      showNotice("authNotice", "Your account was created, but it has not been approved as the store administrator. Ask the project owner to approve your account in Supabase.", "error");
-      $("authPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); return;
-    }
-    $("authPanel").classList.add("hidden"); $("appPanel").classList.remove("hidden");
-    $("whoami").textContent = currentUser.email || "Signed in";
-    await loadProducts();
-  }
-  $("logoutButton").onclick = async () => { await db.auth.signOut(); await refreshSession(); };
-  $("refreshButton").onclick = loadProducts;
-
-  async function loadProducts() {
-    $("productList").textContent = "Loading products…";
-    const { data, error } = await db.from("miras_products").select("*").order("created_at", { ascending: false });
-    if (error) { $("productList").textContent = "Could not load products: " + error.message; return; }
-    if (!data?.length) { $("productList").textContent = "No products yet. Add the first product above."; return; }
-    $("productList").innerHTML = "";
-    for (const p of data) {
-      const item = document.createElement("article"); item.className = "product";
-      if (p.image_url) { const img = document.createElement("img"); img.src = p.image_url; img.alt = p.name; item.append(img); }
-      else { const placeholder = document.createElement("div"); placeholder.className = "product img"; placeholder.textContent = "No photo"; item.append(placeholder); }
-      const body = document.createElement("div");
-      const title = document.createElement("h3"); title.textContent = p.name; body.append(title);
-      const desc = document.createElement("div"); desc.className = "muted small"; desc.textContent = p.category + (p.description ? " · " + p.description : ""); body.append(desc);
-      const meta = document.createElement("div"); meta.innerHTML = `<span class="pill">${p.is_active ? "Visible" : "Hidden"}</span><span class="pill">${p.rentable ? "Rentable" : "Buy only"}</span>`;
-      const prices = document.createElement("div"); prices.className = "small"; prices.textContent = `Buy: ${p.buy_price == null ? "Price on request" : "₦" + Number(p.buy_price).toLocaleString()} · Rent: ${p.rent_price == null ? "Not set" : "₦" + Number(p.rent_price).toLocaleString()}`;
-      const actions = document.createElement("div"); actions.className = "actions";
-      const edit = document.createElement("button"); edit.type = "button"; edit.className = "secondary"; edit.textContent = "Edit"; edit.onclick = () => editProduct(p);
-      const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Delete"; del.onclick = () => deleteProduct(p);
-      body.append(meta, prices, actions); actions.append(edit, del); item.append(body); $("productList").append(item);
-    }
-  }
-
-  function editProduct(p) {
-    $("productId").value = p.id; $("name").value = p.name || ""; const legacyCategory = String(p.category || "workwear").toLowerCase(); $("category").value = ({"safety wear":"workwear","lab coats":"workwear","safety boots":"footwear","welding gear":"protection","sportswear":"sport","accessories":"protection"})[legacyCategory] || legacyCategory;
-    $("buyPrice").value = p.buy_price ?? ""; $("rentPrice").value = p.rent_price ?? "";
-    $("description").value = p.description || ""; $("rentable").checked = !!p.rentable;
-    $("active").checked = !!p.is_active; $("formHeading").textContent = "Edit product";
-    $("saveProduct").textContent = "Update product"; $("cancelEdit").classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  function resetProductForm() {
-    $("productForm").reset(); $("productId").value = ""; $("active").checked = true;
-    $("formHeading").textContent = "Add a product"; $("saveProduct").textContent = "Save product";
-    $("cancelEdit").classList.add("hidden"); $("photo").value = ""; clearNotice("productNotice");
-  }
-  $("cancelEdit").onclick = resetProductForm;
-
-  $("productForm").addEventListener("submit", async e => {
-    e.preventDefault(); clearNotice("productNotice");
-    const id = $("productId").value || null;
-    const payload = {
-      name: $("name").value.trim(), category: $("category").value,
-      description: $("description").value.trim() || null,
-      buy_price: $("buyPrice").value === "" ? null : Number($("buyPrice").value),
-      rent_price: $("rentPrice").value === "" ? null : Number($("rentPrice").value),
-      rentable: $("rentable").checked, is_active: $("active").checked
-    };
-    if (payload.buy_price < 0 || payload.rent_price < 0) return showNotice("productNotice", "Prices cannot be negative.", "error");
-    try {
-      const file = $("photo").files[0];
-      if (file) {
-        if (!file.type.startsWith("image/")) throw new Error("Please choose an image file.");
-        if (file.size > 5 * 1024 * 1024) throw new Error("Image must be 5 MB or smaller.");
-        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-        const path = `${currentUser.id}/${crypto.randomUUID()}.${ext}`;
-        const { error: uploadError } = await db.storage.from(STORAGE_BUCKET).upload(path, file, { upsert: false, contentType: file.type });
-        if (uploadError) throw uploadError;
-        const { data: publicData } = db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-        payload.image_url = publicData.publicUrl;
-      }
-      let result;
-      if (id) result = await db.from("miras_products").update(payload).eq("id", id);
-      else result = await db.from("miras_products").insert(payload);
-      if (result.error) throw result.error;
-      showNotice("productNotice", id ? "Product updated." : "Product added.", "success");
-      resetProductForm(); await loadProducts();
-    } catch (err) { showNotice("productNotice", err.message || "Could not save product.", "error"); }
-  });
-
-  async function deleteProduct(p) {
-    if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
-    const { error } = await db.from("miras_products").delete().eq("id", p.id);
-    if (error) showNotice("productNotice", error.message, "error"); else { showNotice("productNotice", "Product deleted.", "success"); await loadProducts(); }
-  }
-
-  db.auth.onAuthStateChange((_event, session) => {
-    if (!session) { currentUser = null; $("appPanel").classList.add("hidden"); $("authPanel").classList.remove("hidden"); }
-  });
-  await refreshSession();
-</script>
-</body>
-</html>
+import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const URL='https://ejnuxqsrcbdvlqquuhle.supabase.co',KEY='sb_publishable_qV8KXy-kHlSkuMhpO8j6RA_aOVJJEG1',BUCKET='kits_storage',db=createClient(URL,KEY),$=id=>document.getElementById(id);let authMode='login',currentUser=null,rentalRows=[];
+function notice(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='notice'+(type?' '+type:'')}function clear(id){$(id).className='notice hidden'}
+function setMode(mode){authMode=mode;let s=mode==='signup';$('authHeading').textContent=s?'Create your account':'Admin login';$('authSubmit').textContent=s?'Create account':'Log in';$('confirmWrap').classList.toggle('hidden',!s);$('signupMode').classList.toggle('hidden',s);$('loginMode').classList.toggle('hidden',!s);$('resetButton').classList.toggle('hidden',s);clear('authNotice')}$('signupMode').onclick=()=>setMode('signup');$('loginMode').onclick=()=>setMode('login');
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();clear('authNotice');try{let email=$('email').value.trim(),password=$('password').value;if(authMode==='signup'){if(password!==$('confirmPassword').value)throw Error('The passwords do not match.');let{data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;setMode('login');notice('authNotice',data.session?'Account created. Owner approval is still required.':'Registration submitted. Confirm your email, then ask the owner to approve the account.','success')}else{let{error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await refreshSession()}}catch(err){notice('authNotice',err.message||'Authentication failed.','error')}});
+$('resetButton').onclick=async()=>{let email=$('email').value.trim();if(!email)return notice('authNotice','Enter your email address first.');let{error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});notice('authNotice',error?error.message:'If the account exists, a password-reset link has been sent.',error?'error':'success')};
+async function refreshSession(){let{data:{session}}=await db.auth.getSession();currentUser=session?.user||null;if(!currentUser){$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');return}let{data:admin,error}=await db.from('miras_admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();if(error){notice('authNotice','Could not verify administrator access: '+error.message,'error');$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');return}if(!admin){await db.auth.signOut();notice('authNotice','This account has not been approved as a store administrator.','error');$('authPanel').classList.remove('hidden');$('appPanel').classList.add('hidden');return}$('authPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('whoami').textContent=currentUser.email||'Signed in';await Promise.all([loadProducts(),loadRentals()])}
+$('logoutButton').onclick=async()=>{await db.auth.signOut();await refreshSession()};$('refreshButton').onclick=loadProducts;$('refreshRentals').onclick=loadRentals;$('rentalSearch').addEventListener('input',renderRentals);$('rentalStatus').addEventListener('change',renderRentals);
+async function loadProducts(){$('productList').textContent='Loading products…';let{data,error}=await db.from('miras_products').select('*').order('created_at',{ascending:false});if(error){$('productList').textContent='Could not load products: '+error.message;return}if(!data?.length){$('productList').textContent='No products yet. Add the first product above.';return}$('productList').replaceChildren();for(let p of data){let item=document.createElement('article');item.className='product';if(p.image_url){let img=document.createElement('img');img.src=p.image_url;img.alt=p.name;item.append(img)}else{let ph=document.createElement('div');ph.className='placeholder';ph.textContent='No photo';item.append(ph)}let body=document.createElement('div'),h=document.createElement('h3');h.textContent=p.name;let desc=document.createElement('div');desc.className='muted small';desc.textContent=p.category+(p.description?' · '+p.description:'');let tags=document.createElement('div');for(let t of[p.is_active?'Visible':'Hidden',p.rentable?'Rentable':'Buy only']){let span=document.createElement('span');span.className='pill';span.textContent=t;tags.append(span)}let prices=document.createElement('div');prices.className='small';prices.textContent=`Buy: ${p.buy_price==null?'Price on request':'₦'+Number(p.buy_price).toLocaleString()} · Rent: ${p.rent_price==null?'Not set':'₦'+Number(p.rent_price).toLocaleString()}`;let acts=document.createElement('div');acts.className='actions';let edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>editProduct(p);let del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Delete';del.onclick=()=>deleteProduct(p);acts.append(edit,del);body.append(h,desc,tags,prices,acts);item.append(body);$('productList').append(item)}}
+function editProduct(p){$('productId').value=p.id;$('name').value=p.name||'';$('category').value=p.category||'workwear';$('buyPrice').value=p.buy_price??'';$('rentPrice').value=p.rent_price??'';$('description').value=p.description||'';$('rentable').checked=!!p.rentable;$('active').checked=!!p.is_active;$('formHeading').textContent='Edit product';$('saveProduct').textContent='Update product';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}function resetForm(){$('productForm').reset();$('productId').value='';$('active').checked=true;$('formHeading').textContent='Add a product';$('saveProduct').textContent='Save product';$('cancelEdit').classList.add('hidden');$('photo').value='';clear('productNotice')}$('cancelEdit').onclick=resetForm;
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();clear('productNotice');let id=$('productId').value||null,p={name:$('name').value.trim(),category:$('category').value,description:$('description').value.trim()||null,buy_price:$('buyPrice').value===''?null:Number($('buyPrice').value),rent_price:$('rentPrice').value===''?null:Number($('rentPrice').value),rentable:$('rentable').checked,is_active:$('active').checked};if((p.buy_price!==null&&p.buy_price<0)||(p.rent_price!==null&&p.rent_price<0))return notice('productNotice','Prices cannot be negative.','error');try{let file=$('photo').files[0];if(file){if(!file.type.startsWith('image/'))throw Error('Choose an image file.');if(file.size>5*1024*1024)throw Error('Image must be 5 MB or smaller.');let ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,''),path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;let{error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;p.image_url=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}let result=id?await db.from('miras_products').update(p).eq('id',id):await db.from('miras_products').insert(p);if(result.error)throw result.error;notice('productNotice',id?'Product updated.':'Product added.','success');resetForm();await loadProducts()}catch(err){notice('productNotice',err.message||'Could not save product.','error')}});
+async function deleteProduct(p){if(!confirm(`Delete "${p.name}"? This cannot be undone.`))return;let{error}=await db.from('miras_products').delete().eq('id',p.id);if(error)notice('productNotice',error.message,'error');else{notice('productNotice','Product deleted.','success');await loadProducts()}}
+const date=v=>{if(!v)return'—';let d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleString()},money=v=>v==null?'—':'₦'+Number(v).toLocaleString();function meta(parent,k,v){let d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=k+': ';s.textContent=v==null||v===''?'—':String(v);d.append(b,s);parent.append(d)}
+async function loadRentals(){$('rentalList').textContent='Loading rental requests…';clear('rentalNotice');let{data,error}=await db.rpc('miras_admin_list_rentals');if(error){$('rentalList').textContent='Could not load rental requests: '+error.message;notice('rentalNotice','Check that this account is approved in miras_admins and the rental SQL migration completed. '+error.message,'error');return}rentalRows=Array.isArray(data)?data:[];renderRentals()}
+function renderRentals(){let host=$('rentalList'),status=$('rentalStatus').value,q=$('rentalSearch').value.trim().toLowerCase(),rows=rentalRows.filter(r=>(status==='all'||r.status===status)&&[r.reference_code,r.customer_name,r.customer_phone,r.customer_matric,r.product_name].join(' ').toLowerCase().includes(q));host.replaceChildren();if(!rows.length){let empty=document.createElement('div');empty.className='empty';empty.textContent=rentalRows.length?'No requests match this filter.':'No rental requests yet.';host.append(empty);return}for(let r of rows){let card=document.createElement('article');card.className='rental';let head=document.createElement('div');head.className='top';let title=document.createElement('div'),h=document.createElement('h3'),ref=document.createElement('div');h.textContent=r.product_name||'Rental item';ref.className='muted small';ref.textContent='Reference: '+(r.reference_code||'—');title.append(h,ref);let badge=document.createElement('span');badge.className='status '+String(r.status||'').replace(/[^a-z_]/g,'');badge.textContent=String(r.status||'unknown').replaceAll('_',' ');head.append(title,badge);let details=document.createElement('div');details.className='rental-grid';meta(details,'Customer',r.customer_name);meta(details,'Phone',r.customer_phone);meta(details,'Matric no.',r.customer_matric);meta(details,'Quantity',r.quantity);meta(details,'Rental price/item',money(r.unit_rent_price));meta(details,'Requested',date(r.requested_at));meta(details,'Collect before',date(r.collection_deadline));meta(details,'Collected',date(r.collected_at));meta(details,'Return reported',date(r.return_reported_at));meta(details,'Returned',date(r.returned_at));if(r.admin_note)meta(details,'Admin note',r.admin_note);let acts=document.createElement('div');acts.className='actions';if(r.status==='awaiting_collection'){acts.append(btn('Confirm collection','',()=>updateRental(r,'confirm_collection')),btn('Not collected','danger',()=>updateRental(r,'not_collected')),btn('Cancel','secondary',()=>updateRental(r,'cancel')))}else if(r.status==='return_reported')acts.append(btn('Confirm item returned','',()=>updateRental(r,'confirm_return')));card.append(head,details);if(acts.childElementCount)card.append(acts);host.append(card)}}
+function btn(label,cls,fn){let b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b}
+async function updateRental(r,action){let note=null;if(action==='cancel'||action==='not_collected'){note=prompt(action==='cancel'?'Optional reason for cancellation:':'Optional note about non-collection:');if(note===null)return}else if(action==='confirm_collection'&&!confirm(`Confirm ${r.customer_name} physically collected ${r.product_name}?`))return;else if(action==='confirm_return'&&!confirm(`Confirm ${r.product_name} has physically been returned and checked?`))return;document.querySelectorAll('#rentalList button').forEach(b=>b.disabled=true);clear('rentalNotice');let{error}=await db.rpc('miras_admin_update_rental',{p_rental_id:r.id,p_action:action,p_admin_note:note});if(error){notice('rentalNotice','Could not update rental: '+error.message,'error');document.querySelectorAll('#rentalList button').forEach(b=>b.disabled=false);return}notice('rentalNotice','Rental request updated.','success');await loadRentals()}
+db.auth.onAuthStateChange((_event,session)=>{if(!session){currentUser=null;rentalRows=[];$('appPanel').classList.add('hidden');$('authPanel').classList.remove('hidden')}});await refreshSession();
+</script></body></html>
